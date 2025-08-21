@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+Options +FollowSymlinks -Multiviews
+RewriteEngine on
+
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?/$1 [QSA,PT,L]
+</IfModule>
+
+# 如果需要在Apache层面配置CORS，可以取消下面注释
+#<IfModule mod_headers.c>
+#    # 基础跨域支持，优先使用PHP中间件处理
+#    Header always set Access-Control-Allow-Origin "*"
+#    Header always set Access-Control-Allow-Methods "GET,POST,PUT,DELETE,OPTIONS,PATCH"
+#    Header always set Access-Control-Allow-Headers "Authorization,Content-Type,X-Requested-With,X-Token"
+#    
+#    # 对OPTIONS请求返回204状态码
+#    RewriteEngine On
+#    RewriteCond %{REQUEST_METHOD} OPTIONS
+#    RewriteRule ^(.*)$ $1 [R=204,L]
+#</IfModule>

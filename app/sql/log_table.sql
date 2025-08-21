@@ -1,0 +1,23 @@
+CREATE TABLE `sys_operation_log` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '日志ID',
+  `user_id` int(11) DEFAULT '0' COMMENT '用户ID',
+  `username` varchar(50) DEFAULT '' COMMENT '用户名',
+  `module` varchar(50) DEFAULT '' COMMENT '操作模块',
+  `operation` varchar(50) DEFAULT '' COMMENT '操作类型',
+  `method` varchar(10) DEFAULT '' COMMENT '请求方法',
+  `url` varchar(255) DEFAULT '' COMMENT '请求URL',
+  `params` text COMMENT '请求参数',
+  `result` text COMMENT '操作结果',
+  `status` tinyint(1) DEFAULT '1' COMMENT '操作状态(0:失败,1:成功)',
+  `error_message` varchar(2000) DEFAULT '' COMMENT '错误消息',
+  `ip` varchar(50) DEFAULT '' COMMENT 'IP地址',
+  `location` varchar(255) DEFAULT '' COMMENT 'IP地址位置',
+  `user_agent` varchar(255) DEFAULT '' COMMENT '用户代理',
+  `created_at` datetime DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_module` (`module`),
+  KEY `idx_operation` (`operation`),
+  KEY `idx_status` (`status`),
+  KEY `idx_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='系统操作日志表'; 

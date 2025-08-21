@@ -1,0 +1,48 @@
+CREATE TABLE `student_archive` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `name` varchar(50) NOT NULL COMMENT '姓名',
+  `gender` tinyint(1) NOT NULL DEFAULT '1' COMMENT '性别(1:男,2:女)',
+  `birth_date` date NOT NULL COMMENT '出生日期',
+  `nation` varchar(20) NOT NULL COMMENT '民族',
+  `id_number` varchar(18) NOT NULL COMMENT '身份证号',
+  `residence_location` varchar(255) NOT NULL COMMENT '户籍所在地',
+  `admission_date` date NOT NULL COMMENT '入学时间',
+  `student_number` varchar(50) NOT NULL COMMENT '学籍号',
+  `class_id` bigint(20) UNSIGNED NOT NULL COMMENT '班级ID',
+  `grade` varchar(20) NOT NULL COMMENT '年级',
+  `major` varchar(50) NOT NULL COMMENT '专业',
+  `disease_history` varchar(500) DEFAULT NULL COMMENT '疾病史',
+  `allergy_history` varchar(500) DEFAULT NULL COMMENT '过敏史',
+  `guardian_relation` varchar(20) NOT NULL COMMENT '监护人关系',
+  `guardian_name` varchar(50) NOT NULL COMMENT '监护人姓名',
+  `guardian_phone` varchar(20) NOT NULL COMMENT '监护人联系电话',
+  `guardian_occupation` varchar(50) NOT NULL COMMENT '监护人职业',
+  `guardian_address` varchar(255) NOT NULL COMMENT '监护人家庭地址',
+  `psychological_assessment` varchar(500) DEFAULT NULL COMMENT '心理评估',
+  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
+  `student_status` tinyint(1) NOT NULL DEFAULT '1' COMMENT '学籍状态(1:在校,2:转学,3:休学,4:复学,5:毕业)',
+  `dormitory_status` tinyint(1) NOT NULL DEFAULT '0' COMMENT '住宿状态(0:不住宿,1:住宿)',
+  `dormitory_number` varchar(50) DEFAULT NULL COMMENT '宿舍号',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_student_number` (`student_number`),
+  UNIQUE KEY `idx_id_number` (`id_number`),
+  KEY `idx_name` (`name`),
+  KEY `idx_class_id` (`class_id`),
+  KEY `idx_student_status` (`student_status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='学生档案表';
+
+-- 学生档案操作日志表
+CREATE TABLE `student_archive_log` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `student_id` bigint(20) UNSIGNED NOT NULL COMMENT '学生ID',
+  `operation_type` varchar(20) NOT NULL COMMENT '操作类型',
+  `operation_detail` varchar(500) NOT NULL COMMENT '操作详情',
+  `operation_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
+  `operator` varchar(50) NOT NULL COMMENT '操作人',
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_student_id` (`student_id`),
+  KEY `idx_operation_time` (`operation_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='学生档案操作日志表'; 
